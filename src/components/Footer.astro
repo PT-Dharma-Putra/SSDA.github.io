@@ -49,29 +49,70 @@ const langPrefix = lang === "en" ? "" : `/${lang}`;
         >
           {t("footer.description")}
         </p>
-        <div class="flex gap-3">
-          {
-            [
-              {
-                icon: "camera_alt",
-                href: "https://www.instagram.com/dharmaputrainterior/?hl=en",
-              },
-              {
-                icon: "work",
-                href: "https://www.linkedin.com/company/pt-dharma-putra-sejahtera-abadi/",
-              },
-            ].map((social) => (
-              <a
-                href={social.href}
-                target="_blank"
-                class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:bg-primary transition-all duration-300"
-              >
-                <span class="material-icons-outlined text-lg">
-                  {social.icon}
-                </span>
-              </a>
-            ))
-          }
+        <div class="flex items-center gap-3 pt-1">
+          <!-- Instagram -->
+          <a
+            href="https://www.instagram.com/dharmaputrainterior/?hl=en"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            class="w-10 h-10 rounded-full bg-white/[0.08] border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-primary hover:border-primary transition-all duration-300"
+          >
+            <svg
+              class="w-[18px] h-[18px]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </a>
+
+          <!-- LinkedIn -->
+          <a
+            href="https://www.linkedin.com/in/dharma-putra-interior-766087398"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            class="w-10 h-10 rounded-full bg-white/[0.08] border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-primary hover:border-primary transition-all duration-300"
+          >
+            <svg
+              class="w-[18px] h-[18px]"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z"
+              ></path>
+            </svg>
+          </a>
+
+          <!-- YouTube -->
+          <a
+            href="https://www.youtube.com/@dharmaputrainterior552"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="YouTube"
+            class="w-10 h-10 rounded-full bg-white/[0.08] border border-white/10 flex items-center justify-center text-white/70 hover:text-white hover:bg-primary hover:border-primary transition-all duration-300"
+          >
+            <svg
+              class="w-[18px] h-[18px]"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+              ></path>
+            </svg>
+          </a>
         </div>
       </div>
 
@@ -146,14 +187,15 @@ const langPrefix = lang === "en" ? "" : `/${lang}`;
               ].map((contact) => (
                 <a
                   href={contact.href}
-                  class="flex items-center gap-3 group text-white/40 hover:text-white transition-colors"
+                  translate="no"
+                  class="notranslate flex items-center gap-3 group text-white/40 hover:text-white transition-colors"
                 >
                   <div class="w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-primary border border-white/5 group-hover:bg-primary group-hover:text-white transition-all">
-                    <span class="material-icons-outlined text-base">
+                    <span class="material-icons-outlined text-base notranslate" translate="no">
                       {contact.icon}
                     </span>
                   </div>
-                  <span class="text-xs font-medium truncate">
+                  <span class="text-xs font-medium truncate notranslate" translate="no">
                     {contact.value}
                   </span>
                 </a>
@@ -171,6 +213,19 @@ const langPrefix = lang === "en" ? "" : `/${lang}`;
       <p class="text-[9px] font-bold tracking-[0.2em] text-white/20 uppercase">
         © 2026 PT SWASTIKA SURAGA DHARMA. {t("footer.rights")}
       </p>
+      <a
+        href="https://dharmaputrainterior.co.id"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-[10px] font-bold tracking-[0.18em] uppercase text-center transition-colors"
+      >
+        <span class="text-white/30 font-medium">Member of</span>
+        <span
+          class="text-white/60 group-hover:text-primary transition-colors underline decoration-white/20 group-hover:decoration-primary underline-offset-4"
+        >
+          PT Dharma Putra Sejahtera Abadi
+        </span>
+      </a>
       <div class="flex items-center gap-6">
         <span
           class="text-[9px] font-serif italic text-white/10 tracking-[0.2em] uppercase hidden sm:block"
